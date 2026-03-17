@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Il mio primo progetto Claude</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; }
+    textarea { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
+    button { margin-top: 10px; padding: 10px 24px; font-size: 16px; cursor: pointer; }
+    #risposta { margin-top: 24px; padding: 16px; background: #f5f5f5; border-radius: 6px; min-height: 60px; }
+  </style>
+</head>
+<body>
+  <h2>Chiedimi qualcosa</h2>
+  <textarea id="input" rows="4" placeholder="Scrivi qui..."></textarea>
+  <button onclick="invia()">Invia</button>
+  <div id="risposta">La risposta apparirà qui.</div>
+
+  <script>
+    async function invia() {
+      const messaggio = document.getElementById('input').value
+      document.getElementById('risposta').textContent = 'Sto pensando...'
+
+      const res = await fetch('/chiedi', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messaggio })
+      })
+
+      const dati = await res.json()
+      document.getElementById('risposta').textContent = dati.risposta
+    }
+  </script>
+</body>
+</html>
