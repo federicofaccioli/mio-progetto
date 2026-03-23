@@ -26,4 +26,14 @@ app.post('/chiedi', async (req, res) => {
   res.json({ risposta: dati.content[0].text })
 })
 
+app.post('/webhook', (req, res) => {
+  const dati = req.body
+  console.log('Webhook ricevuto:', dati)
+
+  // qui puoi fare quello che vuoi con i dati
+  // mandarli a Notion, a Slack, salvarli, passarli a Claude...
+
+  res.json({ ok: true })
+})
+
 app.listen(3000, () => console.log('Server attivo su http://localhost:3000'))
